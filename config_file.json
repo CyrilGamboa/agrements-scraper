@@ -1,0 +1,30 @@
+{
+  "base_folder": "PDFs",
+  "agreements_folder": "agréments",
+  "urbanisme_folder": "agréments_code_urbanisme",
+  "date_file": "last_date.txt",
+  "cache_file": "pdf_cache.json",
+  "max_workers": 4,
+  "download_timeout": 30,
+  "max_retries": 3,
+  "delay_range": [1, 3],
+  
+  "chrome_options": {
+    "headless": true,
+    "disable_images": true,
+    "disable_javascript": true,
+    "window_size": "1920,1080"
+  },
+  
+  "search_terms": {
+    "agreements": ["agrément", "agrement", "agréments", "agrements"],
+    "urbanisme": "code de l'urbanisme"
+  },
+  
+  "logging": {
+    "level": "INFO",
+    "file": "pdf_scraper.log",
+    "max_file_size": "10MB",
+    "backup_count": 3
+  }
+}

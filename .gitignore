@@ -1,0 +1,81 @@
+# --- Sorties générées par le projet ---
+PDFs/
+agréments/
+agréments_code_urbanisme/
+Old/
+
+# Fichiers résultats / suivi
+pdf_links_suivi.xlsx
+resultats_agrements_suivi.xlsx
+pdf_scraper.log
+pdf_cache.json
+analysis_cache.json
+execution_history.json
+last_date.txt
+
+# (Optionnel) Ignorer tous les .xlsx
+# *.xlsx
+
+# --- Python standard ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+.venv*/
+venv*/
+env*/
+.conda/
+pip-wheel-metadata/
+
+# Packaging / distribution
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Tests / couverture / benchmarks
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+.tox/
+.nox/
+.hypothesis/
+.benchmarks/
+
+# Typage / analyse statique / linters
+.mypy_cache/
+.pytype/
+.pyre/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs génériques
+*.log
+
+# Caches génériques
+.cache/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.history/
+
+# Configs diverses
+*.env
+.env
+.env.*
+.python-version
