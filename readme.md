@@ -140,7 +140,14 @@ Les paramètres sont centralisés dans la classe `Config` de `scraper_agrement.p
 Respecter les conditions d’utilisation du site source. Ce script est fourni à titre d’exemple ; l’éditeur n’est pas responsable de l’usage qui en est fait.
 
 ---
+## 🧾 Auteur
 
-## Licence
-MIT
+**CyrilGamboa**  
+[Github : https://github.com/CyrilGamboa ](#)
+
+---
+## 📬 Licence
+
+MIT - libre d’utilisation avec attribution.
+
 
