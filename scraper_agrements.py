@@ -8,7 +8,6 @@ import os
 import time
 import random
 import requests
-import undetected_chromedriver as uc
 from bs4 import BeautifulSoup
 import pandas as pd
 from datetime import datetime, timedelta
@@ -21,6 +20,11 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import logging
 from tqdm import tqdm
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
 
 # Configuration du logging
 logging.basicConfig(
@@ -356,19 +360,29 @@ def generate_urls(start_date, end_date):
     return urls
 
 def setup_driver():
-    """Configuration du driver"""
-    options = uc.ChromeOptions()
-    options.headless = True
-    options.add_argument("--disable-blink-features=AutomationControlled")
+    """Configuration du driver (Selenium Manager, sans undetected_chromedriver)"""
+    options = Options()
+
+    # Headless moderne (Chrome récent)
+    options.add_argument("--headless=new")
+
+    # Options de stabilité
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
+    options.add_argument("--window-size=1920,1080")
     options.add_argument("--log-level=3")
-    options.add_argument("--start-maximized")
-    options.add_argument("--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
-    
+
+    # Tu peux garder ton user-agent si tu veux (pas obligatoire)
+    options.add_argument(
+        "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    )
+
     try:
-        driver = uc.Chrome(options=options)
+        # IMPORTANT : Service() sans chemin => Selenium Manager gère le chromedriver
+        driver = webdriver.Chrome(service=Service(), options=options)
+        driver.set_page_load_timeout(60)
         return driver
     except Exception as e:
         logger.error(f"Erreur driver: {e}")
@@ -384,11 +398,14 @@ def get_pdf_links(url):
             driver = setup_driver()
             if not driver:
                 continue
-                
+
             driver.get(url)
-            time.sleep(random.uniform(3, 7))
-            
+            # Attendre que des liens "link-download" soient présents (max 20s)
+            WebDriverWait(driver, 20).until(
+                lambda d: len(d.find_elements(By.CSS_SELECTOR, "a.link-download")) > 0
+            )
             soup = BeautifulSoup(driver.page_source, 'html.parser')
+
             base_url = "https://www.prefectures-regions.gouv.fr"
             
             pdf_urls = []
